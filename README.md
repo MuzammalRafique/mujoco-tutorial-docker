@@ -1,433 +1,200 @@
+# MuJoCo Tutorials – Dockerized Development Environment
 
-## 1. Project Overview
+**A reproducible, containerized environment for running MuJoCo physics simulation tutorials using Docker, Python, JupyterLab, and Visual Studio Code.**
 
-This project provides a Docker-based development environment for running and exploring MuJoCo physics simulation tutorials.
+## 1. Overview
 
-Setting up a robotics simulation environment can be challenging because it often requires installing Python, configuring simulation libraries, managing dependencies, and resolving graphics-related issues. Different operating systems and Python environments can also produce inconsistent results.
+This project provides a Docker-based development environment for running MuJoCo physics simulation tutorials.
 
-This project addresses these challenges by packaging the required software environment into a Docker image. It provides a consistent setup that allows users to run MuJoCo tutorials without manually installing Python, MuJoCo, or the individual project dependencies on their host computer.
+The primary objective is to simplify the setup process and provide a consistent environment across different computers. By using a preconfigured Docker image, users can access the tutorials without manually installing Python, MuJoCo, `uv`, or the project's dependencies.
 
-The environment uses Docker for containerization, Python for simulation development, JupyterLab for notebook execution, and Visual Studio Code for an integrated development workflow.
+The environment supports interactive notebook execution through JupyterLab and integration with Visual Studio Code.
 
-The project is based on the original MuJoCo tutorial materials developed by the Institute of Technology, University of Applied Sciences (IT:U), with Docker integration and environment configuration added as part of this project.
+## 2. Key Features
 
-## 2. Project Objectives
+- **Containerized Environment:** Run the tutorials in a preconfigured Docker container.
+- **Reproducible Setup:** Maintain a consistent software environment across different systems.
+- **MuJoCo Integration:** Execute physics simulation tutorials and examples.
+- **JupyterLab Support:** Run and interact with tutorial notebooks through a web browser.
+- **Visual Studio Code Integration:** Connect to the Docker-hosted Jupyter server for notebook development.
+- **Offscreen Rendering:** Support MuJoCo offscreen rendering through OSMesa.
+- **Portable Distribution:** Share the prebuilt Docker image to simplify deployment on other computers.
 
-The main objectives are:
-
-- Simplify the installation and configuration of MuJoCo.
-- Provide a reproducible Python environment through Docker.
-- Reduce dependency conflicts between different development systems.
-- Enable users to execute simulation tutorials through JupyterLab.
-- Support notebook development through Visual Studio Code.
-- Make the environment easier to distribute and reuse.
-- Document the setup process so that other students and developers can reproduce it.
-
-## 3. Key Features
-
-- **Docker containerization:** Packages the development environment into a portable container.
-- **Python 3.14:** Provides the Python runtime used by the project.
-- **MuJoCo integration:** Supports physics-based simulation and robotics tutorials.
-- **Dependency management:** Uses `uv` and `uv.lock` for reproducible dependency installation.
-- **JupyterLab support:** Allows users to execute and explore Jupyter notebooks.
-- **VS Code integration:** Connects Visual Studio Code to the Jupyter server running inside Docker.
-- **Off-screen rendering:** Uses the OSMesa rendering backend for supported headless rendering workflows.
-- **Portable deployment:** Allows the Docker image to be shared and loaded on compatible systems.
-- **Documented workflow:** Includes setup, execution, and troubleshooting instructions.
-
-## 4. Technologies and Tools
+## 3. Technologies
 
 | Technology | Purpose |
 |---|---|
-| Python 3.14 | Main programming language |
-| MuJoCo | Physics simulation engine |
-| Docker | Containerization and environment isolation |
-| JupyterLab | Interactive notebook execution |
+| Docker | Containerization and environment management |
+| Python | Programming language |
+| MuJoCo | Physics simulation |
+| JupyterLab | Interactive notebook environment |
 | Visual Studio Code | Development environment |
-| uv | Python dependency and environment management |
-| NumPy | Numerical computation |
-| Matplotlib | Data visualization |
-| MediaPy | Media and simulation video handling |
-| FFmpeg | Video processing support |
+| uv | Python dependency management |
+| OSMesa | Offscreen rendering support |
 
-## 5. System Architecture
+## 4. System Requirements
 
-The project uses a containerized architecture in which Docker provides the runtime environment and JupyterLab provides access to the tutorials.
+To use the prebuilt Docker image, you need:
 
-The general workflow is:
+- Docker Desktop
+- Visual Studio Code (optional)
+- VS Code Python extension (optional)
+- VS Code Jupyter extension (optional)
 
-1. Docker builds an image containing the Python runtime, system libraries, and project dependencies.
-2. The Docker container starts JupyterLab.
-3. JupyterLab makes the project notebooks available through port 8888.
-4. Users access the notebooks through a web browser or connect Visual Studio Code to the running Jupyter server.
-5. Python code executes inside the Docker container rather than the host computer's local Python environment.
-6. MuJoCo performs the simulation calculations, while the configured rendering backend supports off-screen rendering.
+**Note:** Python, MuJoCo, `uv`, and the project dependencies do not need to be installed separately when using the prebuilt Docker image.
 
-### Architecture Overview
+## 5. Running the Prebuilt Docker Image
 
-```text
-              User / Developer
-                     |
-          +----------+----------+
-          |                     |
-      Web Browser           VS Code
-          |                     |
-          +----------+----------+
-                     |
-              Jupyter Server
-              Port 8888
-                     |
-              Docker Container
-                     |
-          +----------+----------+
-          |                     |
-       Python 3.14          JupyterLab
-          |
-       MuJoCo
-          |
-   Physics Simulation
-          |
-   Off-screen Rendering
-        (OSMesa)
-```
+This is the recommended approach for users who want to run the tutorials without building the environment themselves.
 
-**Important:** The current configuration is designed for headless/off-screen rendering. It does not automatically provide a native interactive graphical MuJoCo viewer.
+### Step 1 – Obtain the Docker Image
 
-## 6. Repository Structure
+Download or copy the following file to your computer:
 
-```text
-mujoco-tutorial-docker/
-│
-├── .github/
-│   └── workflows/
-│       └── docker-build.yml
-│
-├── assets/
-│   ├── franka_emika_panda/
-│   ├── robotiq_2f85/
-│   └── universal_robots_ur5e/
-│
-├── docs/
-│   ├── architecture.md
-│   ├── installation.md
-│   ├── vscode-setup.md
-│   └── troubleshooting.md
-│
-├── images/
-│
-├── notebooks/
-│   ├── mujoco-intro.ipynb
-│   └── inverse-kinematics.ipynb
-│
-├── .dockerignore
-├── .gitignore
-├── Dockerfile
-├── pyproject.toml
-├── uv.lock
-├── README.md
-└── main.py
-```
+`mujoco-tutorial-image.tar`
 
-The repository contains the Docker configuration, Python dependency definitions, simulation assets, documentation, and Jupyter notebooks.
+The image can be shared through USB, cloud storage, or another file-sharing service.
 
-## 7. System Requirements
+### Step 2 – Load the Docker Image
 
-### Required
-
-- Docker Desktop or a compatible Docker Engine installation.
-- A computer capable of running Linux AMD64 containers.
-- Internet access for downloading the Docker image or building it.
-
-### Optional
-
-- Visual Studio Code.
-- VS Code Python extension.
-- VS Code Jupyter extension.
-- A modern web browser.
-
-**You do not need to install Python, MuJoCo, uv, or the project dependencies separately when using the prebuilt Docker image.**
-
-## 8. Getting Started
-
-There are two ways to use this project:
-
-1. Download and load the prebuilt Docker image.
-2. Build the Docker image yourself from the source code.
-
-### Option A: Use the Prebuilt Docker Image
-
-This is the recommended approach for users who simply want to run the tutorials.
-
-#### Step 1: Install Docker Desktop
-
-Download and install Docker Desktop:
-
-https://www.docker.com/products/docker-desktop/
-
-Start Docker Desktop and make sure the Docker engine is running.
-
-#### Step 2: Download the Docker Image
-
-Download `mujoco-tutorial-image.tar` from the project's GitHub Releases section, if a release containing the image is available.
-
-The image archive is distributed separately from the source code because it contains large binary layers.
-
-#### Step 3: Load the Docker Image
-
-Open PowerShell in the folder containing the downloaded archive and execute:
+Open PowerShell in the directory containing the image file and execute:
 
 ```powershell
 docker load -i mujoco-tutorial-image.tar
 ```
 
-This imports the Docker image into your local Docker environment.
+Docker will import the image into the local image repository.
 
-#### Step 4: Start the Container
+### Step 3 – Start the Container
 
-Run:
+Execute:
 
 ```powershell
 docker run -d --name mujoco-tutorial -p 127.0.0.1:8888:8888 mujoco-tutorial:1.1
 ```
 
-If the downloaded image uses a different tag, replace `1.1` with the correct tag.
+This starts the container and exposes the JupyterLab service on the local machine.
 
-#### Step 5: Open JupyterLab
+### Step 4 – Access JupyterLab
 
-Open your browser and visit:
+Open a web browser and navigate to:
 
-http://localhost:8888
+**http://localhost:8888**
 
-JupyterLab should display the project files and notebooks.
+JupyterLab provides access to the available tutorial notebooks, including:
 
-### Option B: Build the Docker Image from Source
+- `mujoco-intro.ipynb`
+- `inverse-kinematics.ipynb`
 
-This approach is recommended for developers who want to understand, modify, or extend the environment.
+Open a notebook and execute its cells to explore the MuJoCo simulations.
 
-#### Step 1: Clone the Repository
+## 6. Visual Studio Code Integration
+
+The Docker-hosted Jupyter server can also be accessed through Visual Studio Code.
+
+1. Open Visual Studio Code.
+2. Install the Python and Jupyter extensions.
+3. Open the project notebooks.
+4. Select **Select Kernel**.
+5. Choose **Select Another Kernel**.
+6. Select **Existing Jupyter Server**.
+7. Enter the following server address:
+
+   `http://localhost:8888`
+
+8. Select the connected server.
+9. Execute notebook cells using `Shift + Enter`.
+
+**Important:** Select the existing Docker-hosted Jupyter server as the notebook kernel. This ensures that notebook code runs inside the configured Docker environment rather than a local Python installation.
+
+## 7. Building the Docker Image from Source
+
+Users who want to modify the project or create their own Docker image can build the environment directly from the repository.
+
+### Step 1 – Clone the Repository
 
 ```powershell
 git clone https://github.com/MuzammalRafique/mujoco-tutorial-docker.git
 cd mujoco-tutorial-docker
 ```
 
-#### Step 2: Build the Docker Image
+### Step 2 – Build the Docker Image
+
+Ensure Docker Desktop is running, then execute:
 
 ```powershell
 docker build --platform linux/amd64 -t mujoco-tutorial:1.1 .
 ```
 
-Docker will download the required base image, install system dependencies, configure the Python environment, and install the project dependencies.
-
-#### Step 3: Start the Container
+### Step 3 – Start the Container
 
 ```powershell
 docker run -d --name mujoco-tutorial -p 127.0.0.1:8888:8888 mujoco-tutorial:1.1
 ```
 
-#### Step 4: Access JupyterLab
+### Step 4 – Access the Environment
 
 Open:
 
-http://localhost:8888
+`http://localhost:8888`
 
-The notebooks are now available inside the container.
+The JupyterLab environment will be available in your browser.
 
-## 9. Connecting Visual Studio Code
+## 8. Useful Docker Commands
 
-Visual Studio Code can connect to the Jupyter server running inside Docker.
+The following commands help manage the Docker container:
 
-This allows developers to edit and execute notebooks using VS Code while keeping Python and MuJoCo execution inside the container.
-
-### Setup Instructions
-
-1. Install Visual Studio Code.
-2. Install the Microsoft Python extension.
-3. Install the Microsoft Jupyter extension.
-4. Open the project folder in VS Code.
-5. Open one of the `.ipynb` notebook files.
-6. Select the kernel option in the notebook toolbar.
-7. Choose **Select Another Kernel**.
-8. Select **Existing Jupyter Server**.
-9. Enter the server address:
-
-```text
-http://localhost:8888
-```
-
-10. Select the connected Jupyter server.
-11. Execute notebook cells using `Shift + Enter`.
-
-**Important:** Make sure the Docker container is running before connecting VS Code. The notebook must use the Docker-hosted Jupyter server rather than a local Windows Python environment.
-
-## 10. Available Tutorials
-
-The repository includes two main Jupyter notebook tutorials.
-
-### Tutorial 1: MuJoCo Introduction
-
-File: `notebooks/mujoco-intro.ipynb`
-
-Introduces the MuJoCo simulation environment and provides a starting point for understanding physics-based simulation.
-
-### Tutorial 2: Inverse Kinematics
-
-File: `notebooks/inverse-kinematics.ipynb`
-
-Explores inverse kinematics concepts and their application to robotic systems.
-
-**Recommended learning sequence:**
-
-1. Complete the MuJoCo Introduction notebook.
-2. Continue with the Inverse Kinematics notebook.
-
-The repository also includes robot simulation assets for supported models, including Franka Emika Panda, Robotiq 2F-85, and Universal Robots UR5e. Refer to the relevant asset documentation and licenses.
-
-## 11. Useful Docker Commands
-
-Check running containers:
-
+**Check running containers**
 ```powershell
 docker ps
 ```
 
-View container logs:
-
+**View container logs**
 ```powershell
 docker logs mujoco-tutorial
 ```
 
-Stop the container:
-
+**Stop the container**
 ```powershell
 docker stop mujoco-tutorial
 ```
 
-Start an existing container:
-
+**Start the container again**
 ```powershell
 docker start mujoco-tutorial
 ```
 
-Remove the container:
-
+**Remove the container**
 ```powershell
 docker rm -f mujoco-tutorial
 ```
 
-List available Docker images:
-
+**List available Docker images**
 ```powershell
 docker images
 ```
 
-## 12. Troubleshooting
+## 9. Technical Notes and Limitations
 
-### Docker container is not starting
+- Docker Desktop must be running before starting the container.
+- The prebuilt image targets the **Linux AMD64** platform.
+- The Docker image includes the required Linux environment and Python dependencies.
+- MuJoCo rendering is configured to use OSMesa for offscreen rendering.
+- Native interactive MuJoCo graphics windows are not configured in the current setup.
+- The prebuilt Docker image and GitHub source repository are distributed separately.
+- To modify the tutorials or rebuild the environment, clone the repository and build a new image.
 
-Check that Docker Desktop is running.
+## 10. Acknowledgements
 
-```powershell
-docker ps -a
-```
+The tutorial material is based on the MuJoCo tutorial project developed by **SE for Industrial Applications – IT:U**.
 
-Review the container logs:
+This repository focuses on providing a Dockerized development environment to simplify the setup, execution, and distribution of the tutorials.
 
-```powershell
-docker logs mujoco-tutorial
-```
-
-### Port 8888 is already in use
-
-Another application may already be using port 8888.
-
-Use another host port:
-
-```powershell
-docker run -d --name mujoco-tutorial -p 127.0.0.1:8889:8888 mujoco-tutorial:1.1
-```
-
-Then open:
-
-http://localhost:8889
-
-### VS Code is using the wrong Python environment
-
-Check that the notebook is connected to the existing Jupyter server at:
-
-```text
-http://localhost:8888
-```
-
-Do not select the local Windows `.venv` kernel if you want execution inside Docker.
-
-### MuJoCo rendering errors
-
-The Docker image configures:
-
-```dockerfile
-ENV MUJOCO_GL=osmesa
-```
-
-This selects the OSMesa off-screen rendering backend.
-
-Make sure the rendering backend is configured before importing MuJoCo in Python. This setup is intended for supported headless rendering, not native interactive desktop rendering.
-
-### Container already exists
-
-If Docker reports that a container with the same name already exists, inspect it:
-
-```powershell
-docker ps -a
-```
-
-If you no longer need the old container, remove it:
-
-```powershell
-docker rm -f mujoco-tutorial
-```
-
-Then run the container again.
-
-## 13. Future Improvements
-
-Potential improvements for future versions include:
-
-- Automated Docker image publishing through GitHub Actions.
-- Automated notebook execution and validation.
-- Publishing versioned Docker images through GitHub Container Registry.
-- Adding screenshots and simulation demonstrations.
-- Supporting additional robotics models and simulation examples.
-- Improving graphics support and exploring interactive visualization options.
-- Providing automated setup scripts for Windows, Linux, and macOS.
-- Expanding the documentation with more examples and development instructions.
-
-## 14. Acknowledgements and Attribution
-
-This project builds upon the original MuJoCo tutorial materials provided by:
-
-**Institute of Technology, University of Applied Sciences (IT:U)**
-
-Original repository:
-
+**Original project:**  
 https://github.com/SE-for-Industrial-Applications-IT-U/mujoco-tutorial
 
-The original tutorial authors and contributors retain attribution for their work. Docker integration, environment configuration, and associated documentation are developed as part of this project.
-
-Robot models and simulation assets are included subject to their respective licenses and attribution requirements. Please consult the individual license files in the `assets/` directories before redistributing these materials.
-
-This project is an independent Docker-based implementation and is not an official IT:U release.
-
-## 15. Author and Project Information
-
-**Project:** MuJoCo Tutorials – Dockerized Development Environment
-
-**Repository:** https://github.com/MuzammalRafique/mujoco-tutorial-docker
-
-**Purpose:** Reproducible robotics simulation environment for learning, development, and experimentation.
-
-**Main focus areas:** Docker, Python, MuJoCo, robotics simulation, JupyterLab, and reproducible development environments.
+Please refer to the original project and individual asset licenses for applicable attribution and usage conditions.
 
 ---
 
-**If you find this project useful, feel free to explore the repository, run the tutorials, and contribute improvements.**
+**Repository:** https://github.com/MuzammalRafique/mujoco-tutorial-docker
