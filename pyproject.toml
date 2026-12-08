@@ -1,0 +1,18 @@
+[project]
+name = "mujoco-tutorial"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "matplotlib>=3.11.2",
+    "mediapy>=1.2.7",
+    "mink>=1.4.0",
+    "mujoco>=4.0.1",
+    "numpy>=2.5.5",
+    "tqdm>=4.70.1",
+    "loop-rate-limiters>= 1.2.0",
+    "jupyterlab>=4.6.6",
+]

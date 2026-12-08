@@ -1,0 +1,10 @@
+
+.venv
+.git
+__pycache__
+*.pyc
+.ipynb_checkpoints
+.vscode
+.DS_Store
+*.tar
+*.tar.gz
