@@ -1,77 +1,93 @@
-<h1>Requirements</h1>
+# MuJoCo Tutorial – Docker Setup
 
-You need the following to run the tutorials. 
-- uv 
-- ffmpeg
-- Recommended: Git
-- Recommended: Visual Studio Code (VS Code), for ease of use https://code.visualstudio.com/download
+## 1. Requirements
 
-<h2>uv (required)</h2>
+Install:
+- Docker Desktop
+- Visual Studio Code (optional)
+- VS Code Python and Jupyter extensions (optional, for notebooks)
 
-Make sure `uv` is installed.
+You do NOT need to install Python, MuJoCo, uv, or the project dependencies separately.
 
-`uv` is a package manager for Python. It creates a project-local virtual environment (.venv) and installs packages there. This ensures that the project uses the correct package versions while keeping your existing Python setup and other projects unchanged.
+## 2. Load the Docker Image
 
-Follow the installation instructions on the website. https://docs.astral.sh/uv/getting-started/installation/
+Copy `mujoco-tutorial-image.tar` to your computer.
 
-<h2>ffmpeg (required)</h2>
+Open PowerShell in the folder containing the file and run:
 
-The Python package mediapy uses ffmpeg. 
-
-Check if you have ffmpeg installed by opening a terminal and entering `ffmpeg -version`.
-Installation options:
-- Follow instructions here: https://www.ffmpeg.org/download.html 
-- With Chocolatey on Windows: `choco install ffmpeg`
-- On Ubuntu, you can install it using the command `apt install ffmpeg`.
-
-<h2>Git (optional)</h2>
-
-Open a terminal and check if you have `git` installed by entering the command:
-```
-git version
+```powershell
+docker load -i mujoco-tutorial-image.tar
 ```
 
-Installation instructions for git: https://git-scm.com/install/ 
-You can also download the repository manually. 
+## 3. Start the Container
 
+Run:
 
-
-<h1>Steps for downloading the folder and getting the Jupyter Notebooks running</h1>
-
-Open a terminal. Navigate to a folder, or create a new folder, where you would like to clone the repository to. 
-
-Clone the repository (or manually download and unzip it), and enter the folder.
-```
-git clone https://github.com/SE-for-Industrial-Applications-IT-U/mujoco-tutorial.git
-cd mujoco-tutorial
-```
-   
-Then synchronize the project with uv to create the project environment and install all required packages.
-```
-uv sync
+```powershell
+docker run -d --name mujoco-tutorial -p 127.0.0.1:8888:8888 mujoco-tutorial:1.1
 ```
 
-The tutorials (Jupyter Notebooks) are meant to be completed in this order:
+If your image has a different tag, replace `1.1` with that tag.
+
+## 4. Open JupyterLab
+
+Open your browser and visit:
+
+http://localhost:8888
+
+You can open and run:
 - mujoco-intro.ipynb
 - inverse-kinematics.ipynb
 
+## 5. Use VS Code
 
-<h3>Running the tutorials in VSCode</h3>
+1. Open VS Code.
+2. Install the Python and Jupyter extensions.
+3. Open the project notebooks.
+4. Select Kernel.
+5. Connect to the existing Jupyter server.
+6. Enter:
 
-Open the entire folder in VSCode, by entering the following command in the terminal (while you are in the `mujoco-tutorial` folder):
+http://localhost:8888
+
+7. Run notebook cells using Shift + Enter.
+
+## 6. Useful Docker Commands
+
+Check running containers:
+
+```powershell
+docker ps
 ```
-code .
-```
-Open the Jupyter Notebook and navigate to `Select Kernel > Python Environments` (button in the upper right corner).
-If you have not done this before, you may need to install the suggested extensions for Python and Jupyter.
-Select the kernel that belongs to `mujoco-tutorial`. 
 
+Stop the container:
 
-<h3>Running Jupyter Notebooks from the terminal</h3>
-
-If for whatever reason you don't want to run the notebooks using VSCode, you can run the Jupyter Notebook in the browser by entering the following command in your terminal: 
-```
-uv run jupyter lab
+```powershell
+docker stop mujoco-tutorial
 ```
 
-If it is blocked (e.g., you are on a computer managed by an organization that blocks direct launching of the web browser), run the command `uv run jupyter lab --no-browser` and copy the URL that appears. 
+Start it again:
+
+```powershell
+docker start mujoco-tutorial
+```
+
+View logs:
+
+```powershell
+docker logs mujoco-tutorial
+```
+
+Remove the container:
+
+```powershell
+docker rm -f mujoco-tutorial
+```
+
+## 7. Important Notes
+
+- Docker Desktop must be running before starting the container.
+- The image contains the Linux environment and installed Python dependencies.
+- The Docker image is built for Linux AMD64.
+- Keep the original project folder if you want to edit the tutorials or rebuild the image.
+- The image file can be shared with other users through USB or cloud storage.
