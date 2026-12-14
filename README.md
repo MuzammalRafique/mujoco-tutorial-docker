@@ -193,8 +193,6 @@ This repository focuses on providing a Dockerized development environment to sim
 **Original project:**  
 https://github.com/SE-for-Industrial-Applications-IT-U/mujoco-tutorial
 
-Please refer to the original project and individual asset licenses for applicable attribution and usage conditions.
-
 ---
 
 **Repository:** https://github.com/MuzammalRafique/mujoco-tutorial-docker
